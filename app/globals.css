@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-purple: #332563;
+  --color-brand-cream: #EBE9DD;
+  --color-brand-yellow: #F9C54D;
+  --color-brand-tosca: #4AAF9D;
+  --color-brand-green: #28C367;
+  --color-brand-darkgreen: #104B5B;
+
+  --color-dompet-purple: #332563;
+  --color-dompet-cream: #EBE9DD;
+  --color-dompet-yellow: #F9C54D;
+  --color-dompet-tosca: #4AAF9D;
+  --color-dompet-green: #28C367;
+  --color-dompet-darkgreen: #104B5B;
+
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --background: #332563;
+  --foreground: #EBE9DD;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+}
