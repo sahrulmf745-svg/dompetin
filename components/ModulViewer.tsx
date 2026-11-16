@@ -3,8 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Modul } from "@/data/modul";
+import {
+  getSingleModulProgress,
+  saveModulProgress,
+  markModulSelesai,
+  useIsMounted,
+  ModulProgress,
+} from "@/lib/storage";
 
 export default function ModulViewer({ modul }: { modul: Modul }) {
+  const isMounted = useIsMounted();
+
   // State navigasi kartu materi
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
 
@@ -12,6 +21,11 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
   // answers menyimpan indeks pilihan yang dipilih user untuk tiap soal: { [soalIndex]: pilihanIndex }
   const [userAnswers, setUserAnswers] = useState<{ [soalIndex: number]: number }>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+
+  // State override setelah aksi pengguna (menjawab kuis atau klik tombol)
+  const [overrideProgress, setOverrideProgress] = useState<ModulProgress | null>(null);
+
+  const modulProgress = overrideProgress ?? (isMounted ? getSingleModulProgress(modul.slug) : null);
 
   const totalCards = modul.kartuMateri.length;
   const currentCard = modul.kartuMateri[currentCardIndex];
@@ -29,29 +43,40 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
     }
   };
 
-  // Pilih jawaban kuis
+  // Pilih jawaban kuis dan otomatis simpan skor jika semua soal selesai
   const handleSelectOption = (soalIndex: number, optionIndex: number) => {
-    if (quizSubmitted) return; // Kunci setelah selesai jika diinginkan, atau izinkan ganti
-    setUserAnswers((prev) => ({
-      ...prev,
+    if (quizSubmitted) return;
+
+    const nextAnswers = {
+      ...userAnswers,
       [soalIndex]: optionIndex,
-    }));
+    };
+    setUserAnswers(nextAnswers);
+
+    if (modul.soalKuis.length > 0 && Object.keys(nextAnswers).length === modul.soalKuis.length) {
+      const correct = modul.soalKuis.reduce((acc, soal, idx) => {
+        return nextAnswers[idx] === soal.jawabanBenar ? acc + 1 : acc;
+      }, 0);
+      const updated = saveModulProgress(modul.slug, correct, modul.soalKuis.length);
+      setOverrideProgress(updated);
+    }
   };
 
-  // Hitung skor kuis
+  // Hitung skor kuis saat ini
   const answeredCount = Object.keys(userAnswers).length;
   const totalQuestions = modul.soalKuis.length;
   const correctCount = modul.soalKuis.reduce((acc, soal, idx) => {
     return userAnswers[idx] === soal.jawabanBenar ? acc + 1 : acc;
   }, 0);
 
-  const handleFinishQuiz = () => {
-    setQuizSubmitted(true);
-  };
-
   const handleResetQuiz = () => {
     setUserAnswers({});
     setQuizSubmitted(false);
+  };
+
+  const handleManualMarkDone = () => {
+    const updated = markModulSelesai(modul.slug);
+    setOverrideProgress(updated);
   };
 
   return (
@@ -78,6 +103,26 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
           <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-[#4AAF9D]">
             ⏱️ {modul.waktuBaca}
           </span>
+
+          {/* Placeholder selagi localStorage dibaca (mencegah error hydration) */}
+          {!isMounted ? (
+            <div className="h-6 w-32 rounded-full bg-white/10 animate-pulse" />
+          ) : modulProgress?.selesai ? (
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#28C367] text-white inline-flex items-center gap-1 shadow-sm">
+                <span>✓</span> Selesai
+              </span>
+              {modulProgress.totalSoal > 0 && (
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F9C54D]/20 text-[#F9C54D] border border-[#F9C54D]/40">
+                  Skor Terbaik: {modulProgress.skorTerbaik}/{modulProgress.totalSoal}
+                </span>
+              )}
+            </div>
+          ) : (
+            <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-[#EBE9DD]/70">
+              Belum Selesai
+            </span>
+          )}
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-heading text-[#F9C54D] leading-tight">
@@ -157,6 +202,27 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
             </div>
           </div>
         )}
+
+        {/* Opsi menandai selesai jika pengguna sudah membaca semua kartu materi */}
+        {isMounted && currentCardIndex === totalCards - 1 && !modulProgress?.selesai && (
+          <div className="p-4 rounded-2xl bg-[#104B5B]/60 border border-[#4AAF9D]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div>
+              <p className="text-sm font-bold text-[#F9C54D]">
+                Sudah selesai membaca materi?
+              </p>
+              <p className="text-xs text-[#EBE9DD]/80">
+                Kamu bisa menandai modul selesai sekarang atau lanjut ke kuis di bawah untuk menguji pemahamanmu.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleManualMarkDone}
+              className="px-4 py-2 rounded-full font-bold text-xs text-white bg-[#28C367] hover:bg-[#24b05c] shrink-0 transition"
+            >
+              Tandai Selesai ✓
+            </button>
+          </div>
+        )}
       </section>
 
       {/* =========================================================================
@@ -186,7 +252,7 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
               Uji Pemahaman
             </span>
             <h2 className="text-2xl sm:text-4xl font-heading text-[#F9C54D]">
-              Kuis Cepat Modul 1
+              Kuis Cepat Modul {modul.nomor}
             </h2>
             <p className="text-xs sm:text-sm text-[#EBE9DD]/80">
               Pilih satu jawaban yang paling tepat. Penjelasan akan langsung muncul setelah kamu menjawab!
@@ -270,19 +336,38 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
 
           {/* Kotak Hasil Akhir Kuis */}
           {answeredCount === totalQuestions && (
-            <div className="bg-[#2b1f54] p-8 rounded-3xl border-2 border-[#28C367] text-center space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="bg-[#2b1f54] p-8 rounded-3xl border-2 border-[#28C367] text-center space-y-5 shadow-2xl animate-in zoom-in-95 duration-200">
               <div className="text-4xl">🎉</div>
               <h3 className="text-2xl sm:text-3xl font-heading text-[#F9C54D]">
                 Kuis Selesai!
               </h3>
               <p className="text-base sm:text-lg text-[#EBE9DD]">
-                Skor Kamu: <strong className="text-[#28C367] font-bold text-xl">{correctCount}</strong> dari{" "}
+                Skor Percobaan Ini: <strong className="text-[#28C367] font-bold text-xl">{correctCount}</strong> dari{" "}
                 <strong className="text-xl font-bold">{totalQuestions}</strong> Soal Benar
               </p>
+
+              {/* Status Selesai dan Skor Terbaik */}
+              {isMounted && (
+                <div className="p-4 rounded-2xl bg-[#104B5B] border border-[#4AAF9D]/40 max-w-md mx-auto space-y-1.5 text-xs sm:text-sm">
+                  <p className="font-bold text-[#28C367] flex items-center justify-center gap-1.5">
+                    <span>✓</span> Status Modul: Selesai
+                  </p>
+                  <p className="text-[#EBE9DD]/90">
+                    Skor kuis terbaikmu:{" "}
+                    <strong className="text-[#F9C54D]">
+                      {modulProgress?.skorTerbaik ?? correctCount} / {totalQuestions}
+                    </strong>
+                  </p>
+                  <p className="text-[#EBE9DD]/70 text-xs">
+                    Progres modul dan skor kuis tersimpan secara otomatis di browsermu.
+                  </p>
+                </div>
+              )}
+
               <p className="text-xs sm:text-sm text-[#EBE9DD]/75 max-w-md mx-auto">
                 {correctCount === totalQuestions
-                  ? "Luar biasa! Kamu sudah memahami konsep perbedaan kebutuhan dan keinginan dengan sangat baik."
-                  : "Bagus sekali sudah mencoba! Kamu bisa membaca ulang kartu materi dan mengulang kuis kapan saja."}
+                  ? "Luar biasa! Kamu sudah memahami materi ini dengan sangat baik."
+                  : "Bagus sekali sudah mencoba! Kamu bisa membaca ulang materi atau mengulang kuis kapan pun."}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
