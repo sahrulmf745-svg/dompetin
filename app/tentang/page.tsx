@@ -63,30 +63,30 @@ export default function TentangPage() {
   ];
 
   return (
-    <div className="flex flex-col w-full px-4 sm:px-6 py-12 sm:py-20 max-w-5xl mx-auto space-y-16 sm:space-y-24">
+    <div className="flex flex-col w-full px-4 sm:px-6 py-10 sm:py-20 max-w-5xl mx-auto space-y-12 sm:space-y-24">
       {/* Header Halaman */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#104B5B] border border-[#4AAF9D]/40 text-[#F9C54D] text-xs sm:text-sm font-bold">
-          <StarIcon className="w-4 h-4" />
+          <StarIcon className="w-4 h-4 shrink-0" />
           <span>Kenali Dompetin Lebih Dekat</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl font-heading text-[#F9C54D] leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading text-[#F9C54D] leading-tight">
           Filosofi, Visi &amp; Misi Kami
         </h1>
-        <p className="text-base sm:text-lg text-[#EBE9DD]/85 leading-relaxed">
+        <p className="text-sm sm:text-base lg:text-lg text-[#EBE9DD]/85 leading-relaxed">
           Kami percaya belajar mengatur uang seharusnya menyenangkan, realistis, dan bisa dipraktikkan langsung ke kehidupan nyata.
         </p>
       </section>
 
       {/* Bagian Visi */}
-      <section className="relative bg-[#291d52] p-8 sm:p-12 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl text-center space-y-4">
-        <div className="w-14 h-14 rounded-2xl bg-[#104B5B] mx-auto flex items-center justify-center text-3xl border border-[#4AAF9D]/30">
+      <section className="relative bg-[#291d52] p-6 sm:p-10 lg:p-12 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl text-center space-y-4">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#104B5B] mx-auto flex items-center justify-center text-2xl sm:text-3xl border border-[#4AAF9D]/30">
           🔭
         </div>
         <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#4AAF9D]">
           Visi Dompetin
         </span>
-        <h2 className="text-2xl sm:text-4xl font-heading text-[#F9C54D] max-w-2xl mx-auto leading-snug">
+        <h2 className="text-xl sm:text-3xl lg:text-4xl font-heading text-[#F9C54D] max-w-2xl mx-auto leading-snug">
           Menjadi platform edukasi keuangan pilihan generasi muda Indonesia.
         </h2>
         <p className="text-sm sm:text-base text-[#EBE9DD]/80 max-w-xl mx-auto">
@@ -100,21 +100,21 @@ export default function TentangPage() {
           <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#F9C54D]">
             Langkah Nyata
           </span>
-          <h2 className="text-3xl sm:text-4xl font-heading text-[#EBE9DD]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading text-[#EBE9DD]">
             Tiga Misi Utama Kami
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {misiList.map((misi, index) => (
             <div
               key={index}
-              className="bg-[#2b1f54] p-7 rounded-3xl border border-white/10 hover:border-[#4AAF9D]/50 transition-all flex flex-col space-y-4 shadow-lg"
+              className="bg-[#2b1f54] p-5 sm:p-7 rounded-3xl border border-white/10 hover:border-[#4AAF9D]/50 transition-all flex flex-col space-y-4 shadow-lg"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#104B5B] flex items-center justify-center text-2xl border border-[#4AAF9D]/30">
                 {misi.ikon}
               </div>
-              <h3 className="text-xl font-heading text-[#F9C54D]">{misi.judul}</h3>
+              <h3 className="text-lg sm:text-xl font-heading text-[#F9C54D]">{misi.judul}</h3>
               <p className="text-sm leading-relaxed text-[#EBE9DD]/80 flex-1">
                 {misi.deskripsi}
               </p>
@@ -129,7 +129,7 @@ export default function TentangPage() {
           <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#4AAF9D]">
             Prinsip Dasar
           </span>
-          <h2 className="text-3xl sm:text-4xl font-heading text-[#F9C54D]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading text-[#F9C54D]">
             3 Filosofi di Balik Dompetin
           </h2>
           <p className="text-sm sm:text-base text-[#EBE9DD]/80 max-w-xl mx-auto">
@@ -137,17 +137,17 @@ export default function TentangPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filosofiList.map((item, index) => (
             <div
               key={index}
-              className="bg-[#291d52] p-8 rounded-3xl border border-[#4AAF9D]/30 relative flex flex-col space-y-4 shadow-xl"
+              className="bg-[#291d52] p-6 sm:p-8 rounded-3xl border border-[#4AAF9D]/30 relative flex flex-col space-y-4 shadow-xl"
             >
               <div className="flex items-center justify-between">
-                <span className="text-3xl font-heading text-[#4AAF9D]/60">{item.nomor}</span>
+                <span className="text-2xl sm:text-3xl font-heading text-[#4AAF9D]/60">{item.nomor}</span>
                 <span className="text-2xl">{item.ikon}</span>
               </div>
-              <h3 className="text-xl font-heading text-[#EBE9DD] leading-snug">
+              <h3 className="text-lg sm:text-xl font-heading text-[#EBE9DD] leading-snug">
                 {item.judul}
               </h3>
               <p className="text-sm leading-relaxed text-[#EBE9DD]/75 flex-1">
@@ -159,8 +159,8 @@ export default function TentangPage() {
       </section>
 
       {/* Kotak Ajakan / Komitmen Edukasi */}
-      <section className="bg-[#104B5B]/50 p-8 sm:p-12 rounded-3xl border border-[#4AAF9D]/40 text-center space-y-6 shadow-xl">
-        <h3 className="text-2xl sm:text-3xl font-heading text-[#F9C54D]">
+      <section className="bg-[#104B5B]/50 p-6 sm:p-10 lg:p-12 rounded-3xl border border-[#4AAF9D]/40 text-center space-y-5 sm:space-y-6 shadow-xl">
+        <h3 className="text-xl sm:text-3xl font-heading text-[#F9C54D]">
           Mulai Belajar Bersama Kami
         </h3>
         <p className="text-sm sm:text-base text-[#EBE9DD]/90 max-w-xl mx-auto leading-relaxed">
@@ -169,7 +169,7 @@ export default function TentangPage() {
         <div className="pt-2">
           <Link
             href="/kelas"
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-base text-white bg-[#28C367] hover:bg-[#24b05c] active:scale-95 transition-all shadow-md"
+            className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-[#28C367] hover:bg-[#24b05c] active:scale-95 transition-all shadow-md"
           >
             Jelajahi Modul Belajar
           </Link>

@@ -41,7 +41,7 @@ export default function WaitlistForm() {
         <button
           type="button"
           onClick={() => setSubmittedEmail(null)}
-          className="text-xs font-bold text-[#F9C54D] hover:underline pt-1"
+          className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-[#F9C54D] hover:underline"
         >
           Daftarkan email lain
         </button>
@@ -74,7 +74,7 @@ export default function WaitlistForm() {
 
       <button
         type="submit"
-        className="w-full py-3.5 px-5 rounded-full font-bold text-sm text-[#332563] bg-[#F9C54D] hover:bg-[#ebd546] active:scale-95 transition-all shadow-md"
+        className="w-full min-h-[48px] py-3.5 px-5 rounded-full font-bold text-sm text-[#332563] bg-[#F9C54D] hover:bg-[#ebd546] active:scale-95 transition-all shadow-md"
       >
         Gabung Daftar Tunggu (Waitlist)
       </button>

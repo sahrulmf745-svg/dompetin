@@ -51,17 +51,17 @@ export default function KerjaSamaPage() {
   ];
 
   return (
-    <div className="flex flex-col w-full px-4 sm:px-6 py-12 sm:py-20 max-w-5xl mx-auto space-y-16 sm:space-y-24">
+    <div className="flex flex-col w-full px-4 sm:px-6 py-10 sm:py-20 max-w-5xl mx-auto space-y-12 sm:space-y-24">
       {/* Header Halaman */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#104B5B] border border-[#4AAF9D]/40 text-[#F9C54D] text-xs sm:text-sm font-bold">
           <span>🤝</span>
           <span>Bermitra untuk Indonesia Melek Finansial</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl font-heading text-[#F9C54D] leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading text-[#F9C54D] leading-tight">
           Peluang Kemitraan &amp; Kerja Sama
         </h1>
-        <p className="text-base sm:text-lg text-[#EBE9DD]/85 leading-relaxed">
+        <p className="text-sm sm:text-base lg:text-lg text-[#EBE9DD]/85 leading-relaxed">
           Kami membuka pintu kolaborasi bersama institusi pendidikan, korporasi, komunitas anak muda, dan lembaga resmi untuk memperluas dampak literasi keuangan.
         </p>
       </section>
@@ -72,23 +72,23 @@ export default function KerjaSamaPage() {
           <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#4AAF9D]">
             Bentuk Kolaborasi
           </span>
-          <h2 className="text-3xl sm:text-4xl font-heading text-[#EBE9DD]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading text-[#EBE9DD]">
             Tiga Jalur Kerja Sama Utama
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {pilarKerjaSama.map((blok, index) => (
             <div
               key={index}
-              className={`bg-[#291d52] p-8 rounded-3xl border ${blok.warnaAksen} flex flex-col justify-between shadow-xl space-y-6 hover:translate-y-[-4px] transition-transform duration-200`}
+              className={`bg-[#291d52] p-6 sm:p-8 rounded-3xl border ${blok.warnaAksen} flex flex-col justify-between shadow-xl space-y-6 hover:translate-y-[-4px] transition-transform duration-200`}
             >
               <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-3xl border border-white/10">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-2xl sm:text-3xl border border-white/10">
                   {blok.ikon}
                 </div>
                 <div>
-                  <h3 className="text-2xl font-heading text-[#F9C54D]">{blok.judul}</h3>
+                  <h3 className="text-xl sm:text-2xl font-heading text-[#F9C54D]">{blok.judul}</h3>
                   <p className="text-xs font-bold text-[#4AAF9D] mt-0.5">{blok.subjudul}</p>
                 </div>
                 <p className="text-sm leading-relaxed text-[#EBE9DD]/80">
@@ -110,12 +110,12 @@ export default function KerjaSamaPage() {
       </section>
 
       {/* Formulir Kontak Kemitraan */}
-      <section className="bg-[#291d52] p-8 sm:p-12 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl space-y-8">
+      <section className="bg-[#291d52] p-6 sm:p-10 lg:p-12 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl space-y-6 sm:space-y-8">
         <div className="space-y-2 text-center sm:text-left">
           <span className="text-xs sm:text-sm font-bold tracking-wider uppercase text-[#F9C54D]">
             Hubungi Tim Dompetin
           </span>
-          <h2 className="text-2xl sm:text-4xl font-heading text-[#EBE9DD]">
+          <h2 className="text-xl sm:text-3xl lg:text-4xl font-heading text-[#EBE9DD]">
             Ajukan Rencana Kolaborasi
           </h2>
           <p className="text-sm sm:text-base text-[#EBE9DD]/80">

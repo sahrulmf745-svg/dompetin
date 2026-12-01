@@ -84,7 +84,7 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={() => setSubmittedData(null)}
-          className="inline-flex items-center justify-center px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm text-[#332563] bg-[#F9C54D] hover:bg-[#ebd546] transition-all"
+          className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm text-[#332563] bg-[#F9C54D] hover:bg-[#ebd546] transition-all"
         >
           Kirim Formulir Lainnya
         </button>
@@ -200,7 +200,7 @@ export default function ContactForm() {
       <div className="pt-2">
         <button
           type="submit"
-          className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-base text-white bg-[#28C367] hover:bg-[#24b05c] active:scale-95 transition-all shadow-lg shadow-[#28C367]/30"
+          className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-[#28C367] hover:bg-[#24b05c] active:scale-95 transition-all shadow-lg shadow-[#28C367]/30"
         >
           Kirim Formulir Kerja Sama
         </button>

@@ -10,17 +10,17 @@ export const metadata: Metadata = {
 
 export default function KelasPage() {
   return (
-    <div className="flex flex-col w-full px-4 sm:px-6 py-12 sm:py-20 max-w-5xl mx-auto space-y-12 sm:space-y-16">
+    <div className="flex flex-col w-full px-4 sm:px-6 py-10 sm:py-20 max-w-5xl mx-auto space-y-10 sm:space-y-16">
       {/* Header Halaman */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#104B5B] border border-[#4AAF9D]/40 text-[#F9C54D] text-xs sm:text-sm font-bold">
           <span>📖</span>
           <span>10 Modul Pembelajaran Finansial</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl font-heading text-[#F9C54D] leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading text-[#F9C54D] leading-tight">
           Kelas Mikro Dompetin
         </h1>
-        <p className="text-base sm:text-lg text-[#EBE9DD]/85 leading-relaxed">
+        <p className="text-sm sm:text-base lg:text-lg text-[#EBE9DD]/85 leading-relaxed">
           Belajar mandiri dengan kartu geser 5 menit dan kuis pemahaman. Mulai dari modul pertama yang sudah tersedia di bawah!
         </p>
       </section>
