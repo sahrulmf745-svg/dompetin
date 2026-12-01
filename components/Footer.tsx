@@ -20,16 +20,16 @@ export default function Footer() {
         </div>
 
         {/* Tautan Navigasi Footer */}
-        <div className="flex flex-wrap items-center gap-6 text-sm font-bold">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm font-bold">
           <Link
             href="/tentang"
-            className="hover:text-[#F9C54D] transition-colors"
+            className="min-h-[44px] inline-flex items-center px-3 py-2 -ml-3 sm:ml-0 rounded-xl hover:text-[#F9C54D] hover:bg-white/5 transition-colors"
           >
             Tentang
           </Link>
           <Link
             href="/kerja-sama"
-            className="hover:text-[#F9C54D] transition-colors"
+            className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-xl hover:text-[#F9C54D] hover:bg-white/5 transition-colors"
           >
             Kerja Sama
           </Link>

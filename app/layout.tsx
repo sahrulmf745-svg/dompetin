@@ -34,9 +34,9 @@ export default function RootLayout({
       lang="id"
       className={`${lilitaOne.variable} ${nunito.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[#332563] text-[#EBE9DD]">
+      <body className="min-h-full flex flex-col font-sans bg-[#332563] text-[#EBE9DD] overflow-x-clip">
         <Navbar />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main className="flex-1 flex flex-col w-full overflow-x-clip">{children}</main>
         <Footer />
       </body>
     </html>
