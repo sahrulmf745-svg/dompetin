@@ -84,7 +84,7 @@ export default function TantanganClient() {
           <span>🔥</span>
           <span>Tantangan Finansial Harian</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-heading text-[#F9C54D] leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading text-[#F9C54D] leading-tight">
           Tantangan Harian
         </h1>
         <p className="text-sm sm:text-base text-[#EBE9DD]/85 leading-relaxed">
@@ -95,10 +95,10 @@ export default function TantanganClient() {
       {/* =========================================================================
           PAPAN STATISTIK (STREAK, POIN, TANGGAL)
           ========================================================================= */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Kartu Streak */}
         <div className="bg-[#291d52] p-5 sm:p-6 rounded-3xl border-2 border-[#4AAF9D]/30 shadow-lg flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-3xl shrink-0 border border-[#4AAF9D]/40 shadow-inner">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-2xl sm:text-3xl shrink-0 border border-[#4AAF9D]/40 shadow-inner">
             🔥
           </div>
           <div className="space-y-1 min-w-0">
@@ -108,7 +108,7 @@ export default function TantanganClient() {
             {!isMounted ? (
               <div className="h-7 w-20 bg-white/10 rounded animate-pulse my-1" />
             ) : (
-              <p className="text-2xl sm:text-3xl font-heading text-[#F9C54D]">
+              <p className="text-xl sm:text-2xl lg:text-3xl font-heading text-[#F9C54D]">
                 {status.streak}{" "}
                 <span className="text-sm font-sans font-bold text-[#EBE9DD]/70">
                   Hari
@@ -129,7 +129,7 @@ export default function TantanganClient() {
 
         {/* Kartu Total Poin */}
         <div className="bg-[#291d52] p-5 sm:p-6 rounded-3xl border-2 border-[#4AAF9D]/30 shadow-lg flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-3xl shrink-0 border border-[#4AAF9D]/40 shadow-inner">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-2xl sm:text-3xl shrink-0 border border-[#4AAF9D]/40 shadow-inner">
             ⭐
           </div>
           <div className="space-y-1 min-w-0">
@@ -139,7 +139,7 @@ export default function TantanganClient() {
             {!isMounted ? (
               <div className="h-7 w-20 bg-white/10 rounded animate-pulse my-1" />
             ) : (
-              <p className="text-2xl sm:text-3xl font-heading text-[#28C367]">
+              <p className="text-xl sm:text-2xl lg:text-3xl font-heading text-[#28C367]">
                 {status.totalPoints}{" "}
                 <span className="text-sm font-sans font-bold text-[#EBE9DD]/70">
                   Poin
@@ -152,7 +152,7 @@ export default function TantanganClient() {
 
         {/* Kartu Tanggal Hari Ini */}
         <div className="bg-[#291d52] p-5 sm:p-6 rounded-3xl border-2 border-[#4AAF9D]/30 shadow-lg flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-3xl shrink-0 border border-[#4AAF9D]/40 shadow-inner">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#104B5B] flex items-center justify-center text-2xl sm:text-3xl shrink-0 border border-[#4AAF9D]/40 shadow-inner">
             📅
           </div>
           <div className="space-y-1 min-w-0">
@@ -195,8 +195,8 @@ export default function TantanganClient() {
           ========================================================================= */}
       {showCelebration && (
         <div className="p-6 sm:p-8 rounded-3xl bg-[#28C367]/15 border-2 border-[#28C367] text-center space-y-3 shadow-2xl animate-in zoom-in-95 duration-200">
-          <div className="text-5xl animate-bounce">🎉</div>
-          <h2 className="text-2xl sm:text-3xl font-heading text-[#F9C54D]">
+          <div className="text-4xl sm:text-5xl animate-bounce">🎉</div>
+          <h2 className="text-xl sm:text-3xl font-heading text-[#F9C54D]">
             Tantangan Hari Ini Selesai!
           </h2>
           <p className="text-sm sm:text-base text-[#EBE9DD] max-w-lg mx-auto">
@@ -212,7 +212,7 @@ export default function TantanganClient() {
       {/* =========================================================================
           KARTU TANTANGAN HARI INI
           ========================================================================= */}
-      <section className="bg-[#291d52] p-7 sm:p-10 rounded-3xl border-2 border-[#28C367] shadow-2xl space-y-8">
+      <section className="bg-[#291d52] p-5 sm:p-8 lg:p-10 rounded-3xl border-2 border-[#28C367] shadow-2xl space-y-6 sm:space-y-8">
         {/* Placeholder saat membaca localStorage */}
         {!isMounted ? (
           <div className="space-y-6 animate-pulse">
@@ -224,9 +224,9 @@ export default function TantanganClient() {
         ) : (
           <>
             {/* Header Tantangan */}
-            <div className="space-y-4 border-b border-white/10 pb-6">
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <div className="flex items-center gap-2">
+            <div className="space-y-4 border-b border-white/10 pb-5 sm:pb-6">
+              <div className="flex items-center justify-between gap-2.5 sm:gap-3 flex-wrap">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#104B5B] text-[#F9C54D] border border-[#4AAF9D]/40">
                     Hari {tantangan.namaHari}
                   </span>
@@ -235,7 +235,7 @@ export default function TantanganClient() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#F9C54D]/20 text-[#F9C54D] border border-[#F9C54D]/40">
                     +{tantangan.poin} Poin
                   </span>
@@ -247,12 +247,12 @@ export default function TantanganClient() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 pt-1">
-                <span className="text-4xl sm:text-5xl shrink-0 p-2.5 rounded-2xl bg-[#104B5B] border border-[#4AAF9D]/40">
+              <div className="flex items-start gap-3 sm:gap-4 pt-1">
+                <span className="text-3xl sm:text-5xl shrink-0 p-2 sm:p-2.5 rounded-2xl bg-[#104B5B] border border-[#4AAF9D]/40">
                   {tantangan.ikon}
                 </span>
-                <div className="space-y-1.5">
-                  <h2 className="text-2xl sm:text-4xl font-heading text-[#F9C54D] leading-tight">
+                <div className="space-y-1.5 min-w-0 flex-1">
+                  <h2 className="text-xl sm:text-3xl lg:text-4xl font-heading text-[#F9C54D] leading-tight">
                     {tantangan.judul}
                   </h2>
                   <p className="text-sm sm:text-base text-[#EBE9DD]/85 leading-relaxed">
@@ -264,9 +264,9 @@ export default function TantanganClient() {
 
             {/* Konten Spesifik: Misi atau Kuis */}
             {tantangan.tipe === "misi" && tantangan.langkahMisi && (
-              <div className="space-y-5">
+              <div className="space-y-4 sm:space-y-5">
                 <div className="space-y-1">
-                  <h3 className="font-heading text-lg sm:text-xl text-[#EBE9DD]">
+                  <h3 className="font-heading text-base sm:text-xl text-[#EBE9DD]">
                     Langkah Misi Hari Ini:
                   </h3>
                   <p className="text-xs sm:text-sm text-[#EBE9DD]/75">
@@ -282,7 +282,7 @@ export default function TantanganClient() {
                         key={idx}
                         type="button"
                         onClick={() => handleToggleChecklist(idx)}
-                        className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-start gap-3.5 ${
+                        className={`w-full min-h-[48px] text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-start gap-3.5 ${
                           isChecked
                             ? "bg-[#28C367]/15 border-[#28C367] text-[#EBE9DD]"
                             : "bg-[#1e153d] border-white/10 hover:border-white/20 text-[#EBE9DD]"
@@ -297,7 +297,7 @@ export default function TantanganClient() {
                         >
                           {isChecked ? "✓" : idx + 1}
                         </span>
-                        <span className={`text-sm sm:text-base leading-relaxed ${isChecked ? "line-through text-[#EBE9DD]/70" : ""}`}>
+                        <span className={`flex-1 min-w-0 break-words text-sm sm:text-base leading-relaxed ${isChecked ? "line-through text-[#EBE9DD]/70" : ""}`}>
                           {langkah}
                         </span>
                       </button>
@@ -308,9 +308,9 @@ export default function TantanganClient() {
             )}
 
             {tantangan.tipe === "kuis" && tantangan.soalKuis && (
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div className="space-y-1">
-                  <h3 className="font-heading text-lg sm:text-xl text-[#EBE9DD]">
+                  <h3 className="font-heading text-base sm:text-xl text-[#EBE9DD]">
                     Pertanyaan Kuis ({answeredCount}/{totalQuestions} Terjawab):
                   </h3>
                   <p className="text-xs sm:text-sm text-[#EBE9DD]/75">
@@ -318,7 +318,7 @@ export default function TantanganClient() {
                   </p>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-5 sm:space-y-6">
                   {tantangan.soalKuis.map((soal, soalIdx) => {
                     const selectedAnswer = quizAnswers[soalIdx];
                     const isAnswered = selectedAnswer !== undefined;
@@ -327,18 +327,18 @@ export default function TantanganClient() {
                     return (
                       <div
                         key={soalIdx}
-                        className="bg-[#1e153d] p-5 sm:p-7 rounded-2xl border border-white/10 space-y-4"
+                        className="bg-[#1e153d] p-4 sm:p-7 rounded-2xl border border-white/10 space-y-4"
                       >
                         <div className="flex items-start gap-3">
                           <span className="w-7 h-7 rounded-lg bg-[#104B5B] text-[#F9C54D] font-heading flex items-center justify-center shrink-0 text-sm">
                             {soalIdx + 1}
                           </span>
-                          <h4 className="font-heading text-base sm:text-lg text-[#EBE9DD] leading-snug pt-0.5">
+                          <h4 className="font-heading text-base sm:text-lg text-[#EBE9DD] leading-snug pt-0.5 min-w-0 flex-1">
                             {soal.pertanyaan}
                           </h4>
                         </div>
 
-                        <div className="space-y-2 pt-1">
+                        <div className="space-y-2.5 pt-1">
                           {soal.pilihan.map((opsi, opsiIdx) => {
                             const isOptionSelected = selectedAnswer === opsiIdx;
                             const isOptionCorrect = opsiIdx === soal.jawabanBenar;
@@ -360,12 +360,12 @@ export default function TantanganClient() {
                                 key={opsiIdx}
                                 type="button"
                                 onClick={() => handleSelectQuizOption(soalIdx, opsiIdx)}
-                                className={`w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all flex items-start gap-2.5 ${buttonStyle}`}
+                                className={`w-full min-h-[48px] text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all flex items-start gap-2.5 ${buttonStyle}`}
                               >
-                                <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-xs font-bold shrink-0">
+                                <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                                   {String.fromCharCode(65 + opsiIdx)}
                                 </span>
-                                <span className="flex-1 leading-snug">{opsi}</span>
+                                <span className="flex-1 min-w-0 break-words leading-snug">{opsi}</span>
                               </button>
                             );
                           })}
@@ -420,7 +420,7 @@ export default function TantanganClient() {
                 <button
                   type="button"
                   disabled
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#28C367]/60 cursor-not-allowed shadow-md"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#28C367]/60 cursor-not-allowed shadow-md"
                 >
                   <span>✓</span> Selesai Hari Ini (+{tantangan.poin} Poin)
                 </button>
@@ -429,7 +429,7 @@ export default function TantanganClient() {
                   type="button"
                   onClick={handleMarkComplete}
                   disabled={!isQuizReadyToComplete}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-[#28C367] hover:bg-[#24b05c] disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-[#28C367]/25 hover:shadow-[#28C367]/40 active:scale-95 transition-all"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-[#28C367] hover:bg-[#24b05c] disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-[#28C367]/25 hover:shadow-[#28C367]/40 active:scale-95 transition-all"
                 >
                   <span>Tandai Selesai</span>
                   <span className="px-2 py-0.5 rounded-full bg-black/20 text-xs text-[#F9C54D]">
@@ -447,7 +447,7 @@ export default function TantanganClient() {
           ========================================================================= */}
       <section className="space-y-4 pt-4">
         <div className="space-y-1">
-          <h3 className="font-heading text-xl sm:text-2xl text-[#F9C54D]">
+          <h3 className="font-heading text-lg sm:text-2xl text-[#F9C54D]">
             Jadwal 7 Tantangan Mingguan
           </h3>
           <p className="text-xs sm:text-sm text-[#EBE9DD]/80">
@@ -455,7 +455,7 @@ export default function TantanganClient() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {daftarTantangan.map((t) => {
             const isToday = isMounted && t.nomorHari === tantangan.nomorHari;
             return (
@@ -496,7 +496,7 @@ export default function TantanganClient() {
       <section className="text-center pt-4">
         <Link
           href="/kelas"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline"
+          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline"
         >
           Lihat Modul Belajar di Kelas Mikro →
         </Link>

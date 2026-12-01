@@ -78,7 +78,7 @@ export default function CekPenipuanClient() {
           <span>🛡️</span>
           <span>Edukasi Deteksi Bahaya Finansial</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-heading text-[#F9C54D] leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading text-[#F9C54D] leading-tight">
           Cek Risiko Tawaran
         </h1>
         <p className="text-sm sm:text-base text-[#EBE9DD]/85 leading-relaxed">
@@ -97,7 +97,7 @@ export default function CekPenipuanClient() {
               type="button"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline disabled:opacity-30 disabled:no-underline disabled:cursor-not-allowed transition"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-2 -ml-2 py-2 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline disabled:opacity-30 disabled:no-underline disabled:cursor-not-allowed transition"
             >
               ← Kembali
             </button>
@@ -118,12 +118,12 @@ export default function CekPenipuanClient() {
           </div>
 
           {/* Kartu Pertanyaan Aktif */}
-          <div className="bg-[#291d52] p-7 sm:p-10 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl space-y-8">
+          <div className="bg-[#291d52] p-5 sm:p-10 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl space-y-6 sm:space-y-8">
             <div className="space-y-3">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#104B5B] text-[#F9C54D] border border-[#4AAF9D]/40 inline-block">
                 Nomor {currentQuestion.id}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-heading text-[#EBE9DD] leading-snug">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-heading text-[#EBE9DD] leading-snug">
                 {currentQuestion.pertanyaan}
               </h2>
               <p className="text-xs sm:text-sm text-[#EBE9DD]/75 leading-relaxed">
@@ -144,7 +144,7 @@ export default function CekPenipuanClient() {
                       key={opsi}
                       type="button"
                       onClick={() => handleSelectAnswer(opsi)}
-                      className={`p-4 rounded-2xl border font-bold text-sm sm:text-base transition-all duration-150 flex items-center justify-center gap-2 active:scale-95 ${
+                      className={`min-h-[48px] p-4 rounded-2xl border font-bold text-sm sm:text-base transition-all duration-150 flex items-center justify-center gap-2 active:scale-95 ${
                         isSelected
                           ? "bg-[#28C367] border-[#28C367] text-white shadow-lg"
                           : "bg-[#1e153d] border-white/15 text-[#EBE9DD] hover:border-[#F9C54D] hover:bg-[#1e153d]/80"
@@ -169,7 +169,7 @@ export default function CekPenipuanClient() {
         <div className="space-y-8 animate-in zoom-in-95 duration-200">
           {/* Kartu Status Tingkat Risiko dengan Warna dan Ikon */}
           <div
-            className={`p-7 sm:p-10 rounded-3xl border-2 shadow-2xl text-center space-y-4 ${
+            className={`p-6 sm:p-10 rounded-3xl border-2 shadow-2xl text-center space-y-4 ${
               tingkatRisiko === "Tinggi"
                 ? "bg-red-500/15 border-red-500 text-[#EBE9DD]"
                 : tingkatRisiko === "Sedang"
@@ -178,7 +178,7 @@ export default function CekPenipuanClient() {
             }`}
           >
             {/* Ikon Tingkat Risiko */}
-            <div className="text-5xl sm:text-6xl animate-bounce">
+            <div className="text-4xl sm:text-6xl animate-bounce">
               {tingkatRisiko === "Tinggi" ? "🚨" : tingkatRisiko === "Sedang" ? "⚠️" : "🛡️"}
             </div>
 
@@ -187,7 +187,7 @@ export default function CekPenipuanClient() {
                 Hasil Penilaian Mandiri
               </span>
               <h2
-                className={`text-3xl sm:text-4xl font-heading ${
+                className={`text-2xl sm:text-3xl lg:text-4xl font-heading ${
                   tingkatRisiko === "Tinggi"
                     ? "text-red-400"
                     : tingkatRisiko === "Sedang"
@@ -286,17 +286,17 @@ export default function CekPenipuanClient() {
           </div>
 
           {/* Tombol Ulangi & Tautan Navigasi */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={handleReset}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#28C367] hover:bg-[#24b05c] shadow-lg shadow-[#28C367]/25 active:scale-95 transition-all text-center"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#28C367] hover:bg-[#24b05c] shadow-lg shadow-[#28C367]/25 active:scale-95 transition-all text-center"
             >
               🔄 Ulangi Penilaian
             </button>
             <Link
               href="/simulator"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-full font-bold text-sm text-[#F9C54D] border border-[#F9C54D]/40 hover:bg-[#F9C54D]/10 transition text-center"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold text-sm text-[#F9C54D] border border-[#F9C54D]/40 hover:bg-[#F9C54D]/10 transition text-center"
             >
               Buka Simulator Keuangan →
             </Link>

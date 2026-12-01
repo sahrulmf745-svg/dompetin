@@ -80,20 +80,20 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-12">
+    <div className="w-full max-w-3xl mx-auto space-y-10 sm:space-y-12">
       {/* Tombol Kembali ke Daftar Kelas */}
       <div>
         <Link
           href="/kelas"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline"
+          className="min-h-[44px] inline-flex items-center gap-2 px-2 -ml-2 py-2 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline"
         >
           ← Kembali ke Daftar Kelas
         </Link>
       </div>
 
       {/* Header Modul */}
-      <div className="space-y-4 text-center sm:text-left border-b border-white/10 pb-8">
-        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+      <div className="space-y-4 text-center sm:text-left border-b border-white/10 pb-6 sm:pb-8">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
           <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#104B5B] text-[#F9C54D] border border-[#4AAF9D]/40">
             Modul #{modul.nomor}
           </span>
@@ -125,7 +125,7 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
           )}
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-heading text-[#F9C54D] leading-tight">
+        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-heading text-[#F9C54D] leading-tight">
           {modul.judul}
         </h1>
         <p className="text-sm sm:text-base text-[#EBE9DD]/85 leading-relaxed">
@@ -156,56 +156,62 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
 
         {/* Kartu Materi Aktif */}
         {currentCard && (
-          <div className="bg-[#291d52] p-8 sm:p-12 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl space-y-6 min-h-[260px] flex flex-col justify-between transition-all">
-            <div className="space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-heading text-[#F9C54D]">
+          <div className="bg-[#291d52] p-5 sm:p-8 lg:p-12 rounded-3xl border-2 border-[#4AAF9D]/40 shadow-2xl space-y-6 min-h-[240px] sm:min-h-[260px] flex flex-col justify-between transition-all overflow-hidden">
+            <div className="space-y-3 sm:space-y-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-heading text-[#F9C54D] leading-snug">
                 {currentCard.judul}
               </h2>
-              <p className="text-base sm:text-lg text-[#EBE9DD]/90 leading-relaxed">
+              <p className="text-sm sm:text-base lg:text-lg text-[#EBE9DD]/90 leading-relaxed">
                 {currentCard.isi}
               </p>
             </div>
 
             {/* Tombol Geser: Sebelumnya & Berikutnya */}
-            <div className="flex items-center justify-between pt-6 border-t border-white/10">
-              <button
-                type="button"
-                onClick={handlePrevCard}
-                disabled={currentCardIndex === 0}
-                className="px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm text-[#EBE9DD] bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed transition"
-              >
-                ← Sebelumnya
-              </button>
-
-              <div className="flex gap-1.5">
+            <div className="flex flex-col gap-3 pt-5 sm:pt-6 border-t border-white/10 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex w-full sm:w-auto items-center justify-center sm:order-2">
                 {modul.kartuMateri.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setCurrentCardIndex(idx)}
                     aria-label={`Buka kartu ${idx + 1}`}
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${
-                      idx === currentCardIndex ? "bg-[#F9C54D] w-6" : "bg-white/20"
-                    }`}
-                  />
+                    className="min-w-[44px] sm:min-w-[32px] min-h-[44px] inline-flex items-center justify-center"
+                  >
+                    <span
+                      className={`h-2.5 rounded-full transition-all ${
+                        idx === currentCardIndex ? "bg-[#F9C54D] w-6" : "bg-white/20 w-2.5"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 
-              <button
-                type="button"
-                onClick={handleNextCard}
-                disabled={currentCardIndex === totalCards - 1}
-                className="px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#28C367] hover:bg-[#24b05c] disabled:opacity-30 disabled:cursor-not-allowed transition shadow-md"
-              >
-                Berikutnya →
-              </button>
+              <div className="flex w-full items-center gap-3 sm:contents">
+                <button
+                  type="button"
+                  onClick={handlePrevCard}
+                  disabled={currentCardIndex === 0}
+                  className="flex-1 sm:flex-initial sm:order-1 min-w-0 min-h-[44px] px-3 sm:px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm text-[#EBE9DD] bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed transition inline-flex items-center justify-center whitespace-nowrap"
+                >
+                  ← Sebelumnya
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNextCard}
+                  disabled={currentCardIndex === totalCards - 1}
+                  className="flex-1 sm:flex-initial sm:order-3 min-w-0 min-h-[44px] px-3 sm:px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#28C367] hover:bg-[#24b05c] disabled:opacity-30 disabled:cursor-not-allowed transition shadow-md inline-flex items-center justify-center whitespace-nowrap"
+                >
+                  Berikutnya →
+                </button>
+              </div>
             </div>
           </div>
         )}
 
         {/* Opsi menandai selesai jika pengguna sudah membaca semua kartu materi */}
         {isMounted && currentCardIndex === totalCards - 1 && !modulProgress?.selesai && (
-          <div className="p-4 rounded-2xl bg-[#104B5B]/60 border border-[#4AAF9D]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#104B5B]/60 border border-[#4AAF9D]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div>
               <p className="text-sm font-bold text-[#F9C54D]">
                 Sudah selesai membaca materi?
@@ -217,7 +223,7 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
             <button
               type="button"
               onClick={handleManualMarkDone}
-              className="px-4 py-2 rounded-full font-bold text-xs text-white bg-[#28C367] hover:bg-[#24b05c] shrink-0 transition"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#28C367] hover:bg-[#24b05c] shrink-0 transition inline-flex items-center justify-center"
             >
               Tandai Selesai ✓
             </button>
@@ -229,10 +235,10 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
           BAGIAN 2: KOTAK INGAT INI
           ========================================================================= */}
       {modul.ingatIni && (
-        <section className="bg-[#104B5B] p-7 sm:p-9 rounded-3xl border-2 border-[#F9C54D]/50 shadow-xl space-y-3">
+        <section className="bg-[#104B5B] p-5 sm:p-8 lg:p-9 rounded-3xl border-2 border-[#F9C54D]/50 shadow-xl space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-2xl">💡</span>
-            <h3 className="font-heading text-xl sm:text-2xl text-[#F9C54D]">
+            <h3 className="font-heading text-lg sm:text-2xl text-[#F9C54D]">
               Ingat Ini Baik-Baik
             </h3>
           </div>
@@ -246,12 +252,12 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
           BAGIAN 3: KUIS PEMAHAMAN (3 SOAL)
           ========================================================================= */}
       {modul.soalKuis.length > 0 && (
-        <section className="space-y-8 pt-4">
+        <section className="space-y-6 sm:space-y-8 pt-2 sm:pt-4">
           <div className="space-y-2">
             <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#4AAF9D]">
               Uji Pemahaman
             </span>
-            <h2 className="text-2xl sm:text-4xl font-heading text-[#F9C54D]">
+            <h2 className="text-xl sm:text-3xl lg:text-4xl font-heading text-[#F9C54D]">
               Kuis Cepat Modul {modul.nomor}
             </h2>
             <p className="text-xs sm:text-sm text-[#EBE9DD]/80">
@@ -259,7 +265,7 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {modul.soalKuis.map((soal, soalIdx) => {
               const selectedAnswer = userAnswers[soalIdx];
               const isAnswered = selectedAnswer !== undefined;
@@ -268,14 +274,14 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
               return (
                 <div
                   key={soalIdx}
-                  className="bg-[#291d52] p-6 sm:p-8 rounded-3xl border border-white/10 space-y-5 shadow-lg"
+                  className="bg-[#291d52] p-5 sm:p-8 rounded-3xl border border-white/10 space-y-4 sm:space-y-5 shadow-lg"
                 >
                   {/* Pertanyaan */}
                   <div className="flex items-start gap-3">
                     <span className="w-8 h-8 rounded-xl bg-[#104B5B] text-[#F9C54D] font-heading flex items-center justify-center shrink-0 border border-white/10">
                       {soalIdx + 1}
                     </span>
-                    <h3 className="font-heading text-lg sm:text-xl text-[#EBE9DD] leading-snug pt-0.5">
+                    <h3 className="font-heading text-base sm:text-lg lg:text-xl text-[#EBE9DD] leading-snug pt-0.5 min-w-0">
                       {soal.pertanyaan}
                     </h3>
                   </div>
@@ -303,12 +309,12 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
                           key={opsiIdx}
                           type="button"
                           onClick={() => handleSelectOption(soalIdx, opsiIdx)}
-                          className={`w-full text-left p-4 rounded-2xl border text-sm sm:text-base transition-all flex items-start gap-3 ${buttonStyle}`}
+                          className={`w-full min-h-[48px] text-left p-3.5 sm:p-4 rounded-2xl border text-sm sm:text-base transition-all flex items-start gap-3 ${buttonStyle}`}
                         >
-                          <span className="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-xs font-bold shrink-0">
+                          <span className="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                             {String.fromCharCode(65 + opsiIdx)}
                           </span>
-                          <span className="flex-1 leading-snug">{opsi}</span>
+                          <span className="flex-1 min-w-0 leading-snug break-words">{opsi}</span>
                         </button>
                       );
                     })}
@@ -336,14 +342,14 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
 
           {/* Kotak Hasil Akhir Kuis */}
           {answeredCount === totalQuestions && (
-            <div className="bg-[#2b1f54] p-8 rounded-3xl border-2 border-[#28C367] text-center space-y-5 shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="bg-[#2b1f54] p-6 sm:p-8 rounded-3xl border-2 border-[#28C367] text-center space-y-5 shadow-2xl animate-in zoom-in-95 duration-200">
               <div className="text-4xl">🎉</div>
-              <h3 className="text-2xl sm:text-3xl font-heading text-[#F9C54D]">
+              <h3 className="text-xl sm:text-3xl font-heading text-[#F9C54D]">
                 Kuis Selesai!
               </h3>
-              <p className="text-base sm:text-lg text-[#EBE9DD]">
-                Skor Percobaan Ini: <strong className="text-[#28C367] font-bold text-xl">{correctCount}</strong> dari{" "}
-                <strong className="text-xl font-bold">{totalQuestions}</strong> Soal Benar
+              <p className="text-sm sm:text-lg text-[#EBE9DD]">
+                Skor Percobaan Ini: <strong className="text-[#28C367] font-bold text-lg sm:text-xl">{correctCount}</strong> dari{" "}
+                <strong className="text-lg sm:text-xl font-bold">{totalQuestions}</strong> Soal Benar
               </p>
 
               {/* Status Selesai dan Skor Terbaik */}
@@ -370,17 +376,17 @@ export default function ModulViewer({ modul }: { modul: Modul }) {
                   : "Bagus sekali sudah mencoba! Kamu bisa membaca ulang materi atau mengulang kuis kapan pun."}
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-3">
                 <button
                   type="button"
                   onClick={handleResetQuiz}
-                  className="px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm text-[#F9C54D] border border-[#F9C54D]/40 hover:bg-[#F9C54D]/10 transition"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-xs sm:text-sm text-[#F9C54D] border border-[#F9C54D]/40 hover:bg-[#F9C54D]/10 transition"
                 >
                   Ulangi Kuis
                 </button>
                 <Link
                   href="/kelas"
-                  className="px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm text-white bg-[#28C367] hover:bg-[#24b05c] transition shadow-md"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-xs sm:text-sm text-white bg-[#28C367] hover:bg-[#24b05c] transition shadow-md"
                 >
                   Kembali ke Daftar Kelas
                 </Link>

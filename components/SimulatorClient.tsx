@@ -100,7 +100,7 @@ export default function SimulatorClient() {
           <span>🧮</span>
           <span>Simulator Finansial Praktis</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-heading text-[#F9C54D] leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading text-[#F9C54D] leading-tight">
           Simulator Keuangan
         </h1>
         <p className="text-sm sm:text-base text-[#EBE9DD]/85 leading-relaxed">
@@ -112,11 +112,11 @@ export default function SimulatorClient() {
           TAB NAVIGASI
           ========================================================================= */}
       <div className="flex justify-center">
-        <div className="inline-flex p-1.5 rounded-2xl bg-[#241a47] border border-white/10 max-w-md w-full">
+        <div className="inline-flex p-1.5 rounded-2xl bg-[#241a47] border border-white/10 max-w-md w-full gap-1">
           <button
             type="button"
             onClick={() => setActiveTab("anggaran")}
-            className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all text-center ${
+            className={`flex-1 min-h-[44px] py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-xl font-bold text-xs sm:text-sm transition-all text-center ${
               activeTab === "anggaran"
                 ? "bg-[#28C367] text-white shadow-lg shadow-[#28C367]/25"
                 : "text-[#EBE9DD]/70 hover:text-[#EBE9DD] hover:bg-white/5"
@@ -127,7 +127,7 @@ export default function SimulatorClient() {
           <button
             type="button"
             onClick={() => setActiveTab("darurat")}
-            className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all text-center ${
+            className={`flex-1 min-h-[44px] py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-xl font-bold text-xs sm:text-sm transition-all text-center ${
               activeTab === "darurat"
                 ? "bg-[#28C367] text-white shadow-lg shadow-[#28C367]/25"
                 : "text-[#EBE9DD]/70 hover:text-[#EBE9DD] hover:bg-white/5"
@@ -143,7 +143,7 @@ export default function SimulatorClient() {
           ========================================================================= */}
       {activeTab === "anggaran" && (
         <div className="space-y-8 animate-in fade-in duration-200">
-          <div className="bg-[#291d52] p-6 sm:p-9 rounded-3xl border border-white/10 shadow-2xl space-y-8">
+          <div className="bg-[#291d52] p-5 sm:p-9 rounded-3xl border border-white/10 shadow-2xl space-y-7 sm:space-y-8">
             {/* Input Pemasukan */}
             <div className="space-y-3">
               <label htmlFor="pemasukan" className="block text-sm sm:text-base font-bold text-[#EBE9DD]">
@@ -182,13 +182,13 @@ export default function SimulatorClient() {
 
               {/* Tombol Cepat Pemasukan */}
               <div className="flex items-center gap-2 flex-wrap pt-1">
-                <span className="text-xs text-[#EBE9DD]/60">Pilihan cepat:</span>
+                <span className="text-xs text-[#EBE9DD]/60 w-full sm:w-auto">Pilihan cepat:</span>
                 {[2000000, 3500000, 5000000, 10000000].map((nominal) => (
                   <button
                     key={nominal}
                     type="button"
                     onClick={() => setPemasukanInput(nominal.toString())}
-                    className="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 hover:bg-[#F9C54D]/20 hover:text-[#F9C54D] border border-white/10 transition"
+                    className="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-[#F9C54D]/20 hover:text-[#F9C54D] border border-white/10 transition"
                   >
                     {formatRupiah(nominal)}
                   </button>
@@ -197,8 +197,8 @@ export default function SimulatorClient() {
             </div>
 
             {/* Slider 3 Pos Anggaran */}
-            <div className="space-y-6 pt-4 border-t border-white/10">
-              <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="space-y-5 sm:space-y-6 pt-4 border-t border-white/10">
+              <div className="flex items-center justify-between flex-wrap gap-3">
                 <div>
                   <h3 className="text-lg sm:text-xl font-heading text-[#F9C54D]">
                     Atur Persentase Tiap Pos
@@ -210,7 +210,7 @@ export default function SimulatorClient() {
                 <button
                   type="button"
                   onClick={handleResetPersen}
-                  className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#104B5B] text-[#F9C54D] border border-[#4AAF9D]/40 hover:bg-[#4AAF9D]/20 transition"
+                  className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-full text-xs font-bold bg-[#104B5B] text-[#F9C54D] border border-[#4AAF9D]/40 hover:bg-[#4AAF9D]/20 transition"
                 >
                   Kembalikan ke 50/30/20
                 </button>
@@ -244,12 +244,12 @@ export default function SimulatorClient() {
               )}
 
               {/* Slider 1: Kebutuhan */}
-              <div className="space-y-2 p-4 rounded-2xl bg-[#1e153d] border border-white/5">
-                <div className="flex items-center justify-between text-xs sm:text-sm">
+              <div className="space-y-1.5 p-4 rounded-2xl bg-[#1e153d] border border-white/5">
+                <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                   <span className="font-bold text-[#4AAF9D] flex items-center gap-1.5">
                     <span>🛒</span> Pos Kebutuhan Pokok
                   </span>
-                  <span className="font-heading text-lg text-[#4AAF9D]">{kebutuhanPct}%</span>
+                  <span className="font-heading text-lg text-[#4AAF9D] shrink-0">{kebutuhanPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -257,7 +257,8 @@ export default function SimulatorClient() {
                   max="100"
                   value={kebutuhanPct}
                   onChange={(e) => setKebutuhanPct(Number(e.target.value))}
-                  className="w-full accent-[#4AAF9D] cursor-pointer"
+                  aria-label="Persentase pos kebutuhan pokok"
+                  className="w-full min-h-[44px] accent-[#4AAF9D] cursor-pointer"
                 />
                 <p className="text-[11px] text-[#EBE9DD]/60">
                   Contoh: makanan pokok, kos/kontrakan, transportasi, pulsa kerja, dan obat.
@@ -265,12 +266,12 @@ export default function SimulatorClient() {
               </div>
 
               {/* Slider 2: Keinginan */}
-              <div className="space-y-2 p-4 rounded-2xl bg-[#1e153d] border border-white/5">
-                <div className="flex items-center justify-between text-xs sm:text-sm">
+              <div className="space-y-1.5 p-4 rounded-2xl bg-[#1e153d] border border-white/5">
+                <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                   <span className="font-bold text-[#F9C54D] flex items-center gap-1.5">
                     <span>☕</span> Pos Keinginan &amp; Hiburan
                   </span>
-                  <span className="font-heading text-lg text-[#F9C54D]">{keinginanPct}%</span>
+                  <span className="font-heading text-lg text-[#F9C54D] shrink-0">{keinginanPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -278,7 +279,8 @@ export default function SimulatorClient() {
                   max="100"
                   value={keinginanPct}
                   onChange={(e) => setKeinginanPct(Number(e.target.value))}
-                  className="w-full accent-[#F9C54D] cursor-pointer"
+                  aria-label="Persentase pos keinginan dan hiburan"
+                  className="w-full min-h-[44px] accent-[#F9C54D] cursor-pointer"
                 />
                 <p className="text-[11px] text-[#EBE9DD]/60">
                   Contoh: ngopi santai, langganan streaming, baju baru, atau jajan akhir pekan.
@@ -286,12 +288,12 @@ export default function SimulatorClient() {
               </div>
 
               {/* Slider 3: Tabungan */}
-              <div className="space-y-2 p-4 rounded-2xl bg-[#1e153d] border border-white/5">
-                <div className="flex items-center justify-between text-xs sm:text-sm">
+              <div className="space-y-1.5 p-4 rounded-2xl bg-[#1e153d] border border-white/5">
+                <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                   <span className="font-bold text-[#28C367] flex items-center gap-1.5">
                     <span>💰</span> Pos Tabungan &amp; Masa Depan
                   </span>
-                  <span className="font-heading text-lg text-[#28C367]">{tabunganPct}%</span>
+                  <span className="font-heading text-lg text-[#28C367] shrink-0">{tabunganPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -299,7 +301,8 @@ export default function SimulatorClient() {
                   max="100"
                   value={tabunganPct}
                   onChange={(e) => setTabunganPct(Number(e.target.value))}
-                  className="w-full accent-[#28C367] cursor-pointer"
+                  aria-label="Persentase pos tabungan dan masa depan"
+                  className="w-full min-h-[44px] accent-[#28C367] cursor-pointer"
                 />
                 <p className="text-[11px] text-[#EBE9DD]/60">
                   Contoh: dana darurat, tabungan tujuan masa depan, atau dana cadangan.
@@ -309,56 +312,56 @@ export default function SimulatorClient() {
 
             {/* HASIL ALOKASI DAN GRAFIK DONAT */}
             <div className="pt-6 border-t border-white/10 space-y-6">
-              <h3 className="text-xl sm:text-2xl font-heading text-[#F9C54D]">
+              <h3 className="text-lg sm:text-2xl font-heading text-[#F9C54D]">
                 Hasil Alokasi Anggaran Bulanan
               </h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 items-center">
                 {/* Tiga Kartu Nominal Pos */}
-                <div className="space-y-3">
+                <div className="space-y-3 min-w-0">
                   {/* Kartu Kebutuhan */}
-                  <div className="p-4 rounded-2xl bg-[#1e153d] border-l-4 border-[#4AAF9D] flex items-center justify-between shadow">
-                    <div>
+                  <div className="p-4 rounded-2xl bg-[#1e153d] border-l-4 border-[#4AAF9D] flex items-center justify-between gap-2 shadow">
+                    <div className="min-w-0">
                       <span className="text-xs uppercase font-bold text-[#4AAF9D]">
                         Kebutuhan ({kebutuhanPct}%)
                       </span>
-                      <p className="text-lg sm:text-xl font-heading text-[#EBE9DD]">
+                      <p className="text-base sm:text-xl font-heading text-[#EBE9DD] break-words">
                         {formatRupiah(nominalKebutuhan)}
                       </p>
                     </div>
-                    <span className="text-2xl">🛒</span>
+                    <span className="text-2xl shrink-0">🛒</span>
                   </div>
 
                   {/* Kartu Keinginan */}
-                  <div className="p-4 rounded-2xl bg-[#1e153d] border-l-4 border-[#F9C54D] flex items-center justify-between shadow">
-                    <div>
+                  <div className="p-4 rounded-2xl bg-[#1e153d] border-l-4 border-[#F9C54D] flex items-center justify-between gap-2 shadow">
+                    <div className="min-w-0">
                       <span className="text-xs uppercase font-bold text-[#F9C54D]">
                         Keinginan ({keinginanPct}%)
                       </span>
-                      <p className="text-lg sm:text-xl font-heading text-[#EBE9DD]">
+                      <p className="text-base sm:text-xl font-heading text-[#EBE9DD] break-words">
                         {formatRupiah(nominalKeinginan)}
                       </p>
                     </div>
-                    <span className="text-2xl">☕</span>
+                    <span className="text-2xl shrink-0">☕</span>
                   </div>
 
                   {/* Kartu Tabungan */}
-                  <div className="p-4 rounded-2xl bg-[#1e153d] border-l-4 border-[#28C367] flex items-center justify-between shadow">
-                    <div>
+                  <div className="p-4 rounded-2xl bg-[#1e153d] border-l-4 border-[#28C367] flex items-center justify-between gap-2 shadow">
+                    <div className="min-w-0">
                       <span className="text-xs uppercase font-bold text-[#28C367]">
                         Tabungan ({tabunganPct}%)
                       </span>
-                      <p className="text-lg sm:text-xl font-heading text-[#EBE9DD]">
+                      <p className="text-base sm:text-xl font-heading text-[#EBE9DD] break-words">
                         {formatRupiah(nominalTabungan)}
                       </p>
                     </div>
-                    <span className="text-2xl">💰</span>
+                    <span className="text-2xl shrink-0">💰</span>
                   </div>
                 </div>
 
                 {/* Grafik Donat (SVG Sederhana Tanpa Library Tambahan) */}
-                <div className="flex flex-col items-center justify-center p-6 rounded-3xl bg-[#1e153d] border border-white/5 space-y-4">
-                  <div className="relative w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
+                <div className="flex flex-col items-center justify-center p-5 sm:p-6 rounded-3xl bg-[#1e153d] border border-white/5 space-y-4">
+                  <div className="relative w-40 h-40 sm:w-44 sm:h-44 lg:w-48 lg:h-48 max-w-full flex items-center justify-center">
                     <svg viewBox="0 0 42 42" className="w-full h-full transform -rotate-90">
                       {/* Lingkaran Latar Belakang */}
                       <circle
@@ -455,7 +458,7 @@ export default function SimulatorClient() {
               </div>
 
               {/* Rumus Transparan */}
-              <div className="p-4 rounded-2xl bg-[#1e153d]/70 border border-white/10 space-y-1.5 text-xs text-[#EBE9DD]/70">
+              <div className="p-4 rounded-2xl bg-[#1e153d]/70 border border-white/10 space-y-1.5 text-xs text-[#EBE9DD]/70 break-words">
                 <strong className="text-[#F9C54D] block uppercase tracking-wider font-bold">
                   Rumus Perhitungan Transparan:
                 </strong>
@@ -473,9 +476,9 @@ export default function SimulatorClient() {
           ========================================================================= */}
       {activeTab === "darurat" && (
         <div className="space-y-8 animate-in fade-in duration-200">
-          <div className="bg-[#291d52] p-6 sm:p-9 rounded-3xl border border-white/10 shadow-2xl space-y-8">
+          <div className="bg-[#291d52] p-5 sm:p-9 rounded-3xl border border-white/10 shadow-2xl space-y-7 sm:space-y-8">
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-heading text-[#F9C54D]">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-heading text-[#F9C54D]">
                 Kalkulator Target Dana Darurat
               </h2>
               <p className="text-xs sm:text-sm text-[#EBE9DD]/80">
@@ -544,13 +547,13 @@ export default function SimulatorClient() {
                 )}
 
                 {/* Tombol Cepat Target Bulan */}
-                <div className="flex gap-1.5 pt-0.5">
+                <div className="flex flex-wrap gap-2 pt-1">
                   {[3, 6, 9, 12].map((bln) => (
                     <button
                       key={bln}
                       type="button"
                       onClick={() => setTargetBulanInput(bln.toString())}
-                      className="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-white/5 hover:bg-[#F9C54D]/20 hover:text-[#F9C54D] border border-white/10 transition"
+                      className="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-[#F9C54D]/20 hover:text-[#F9C54D] border border-white/10 transition"
                     >
                       {bln} Bln
                     </button>
@@ -619,18 +622,18 @@ export default function SimulatorClient() {
 
             {/* HASIL PERHITUNGAN DANA DARURAT */}
             <div className="pt-6 border-t border-white/10 space-y-6">
-              <h3 className="text-xl sm:text-2xl font-heading text-[#F9C54D]">
+              <h3 className="text-lg sm:text-2xl font-heading text-[#F9C54D]">
                 Hasil Perhitungan Dana Darurat
               </h3>
 
               {/* Ringkasan Angka Target dan Kekurangan */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {/* Total Target */}
-                <div className="p-4 rounded-2xl bg-[#1e153d] border border-white/10 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#1e153d] border border-white/10 space-y-1 min-w-0">
                   <span className="text-xs uppercase font-bold text-[#4AAF9D]">
                     Total Target Dana
                   </span>
-                  <p className="text-xl sm:text-2xl font-heading text-[#EBE9DD]">
+                  <p className="text-lg sm:text-xl lg:text-2xl font-heading text-[#EBE9DD] break-words">
                     {formatRupiah(totalTargetDarurat)}
                   </p>
                   <p className="text-[11px] text-[#EBE9DD]/60">
@@ -639,22 +642,22 @@ export default function SimulatorClient() {
                 </div>
 
                 {/* Tabungan Sudah Ada */}
-                <div className="p-4 rounded-2xl bg-[#1e153d] border border-white/10 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#1e153d] border border-white/10 space-y-1 min-w-0">
                   <span className="text-xs uppercase font-bold text-[#F9C54D]">
                     Tabungan Saat Ini
                   </span>
-                  <p className="text-xl sm:text-2xl font-heading text-[#EBE9DD]">
+                  <p className="text-lg sm:text-xl lg:text-2xl font-heading text-[#EBE9DD] break-words">
                     {formatRupiah(tabunganAdaNum)}
                   </p>
                   <p className="text-[11px] text-[#EBE9DD]/60">Modal awal yang sudah aman</p>
                 </div>
 
                 {/* Kekurangan Dana */}
-                <div className="p-4 rounded-2xl bg-[#1e153d] border border-white/10 space-y-1">
+                <div className="p-4 rounded-2xl bg-[#1e153d] border border-white/10 space-y-1 min-w-0">
                   <span className="text-xs uppercase font-bold text-red-400">
                     Kekurangan Dana
                   </span>
-                  <p className="text-xl sm:text-2xl font-heading text-red-300">
+                  <p className="text-lg sm:text-xl lg:text-2xl font-heading text-red-300 break-words">
                     {formatRupiah(kekuranganDarurat)}
                   </p>
                   <p className="text-[11px] text-[#EBE9DD]/60">Sisa dana yang perlu dicapai</p>
@@ -712,14 +715,14 @@ export default function SimulatorClient() {
 
               {/* Kasus 3: Kekurangan masih ada dan setoran > 0 (Tampilkan estimasi waktu) */}
               {kekuranganDarurat > 0 && setoranBulananNum > 0 && isDanaDaruratValid && (
-                <div className="p-6 sm:p-7 rounded-3xl bg-[#104B5B] border-2 border-[#28C367] space-y-3 shadow-xl">
+                <div className="p-5 sm:p-7 rounded-3xl bg-[#104B5B] border-2 border-[#28C367] space-y-3 shadow-xl">
                   <div className="flex items-center gap-3">
-                    <span className="text-3xl">⏱️</span>
+                    <span className="text-3xl shrink-0">⏱️</span>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-[#4AAF9D]">
                         Estimasi Lama Menabung
                       </span>
-                      <h4 className="text-2xl sm:text-4xl font-heading text-[#28C367]">
+                      <h4 className="text-xl sm:text-3xl lg:text-4xl font-heading text-[#28C367]">
                         {lamaMenabungBulan} Bulan
                       </h4>
                     </div>
@@ -740,7 +743,7 @@ export default function SimulatorClient() {
               )}
 
               {/* Rumus Transparan Dana Darurat */}
-              <div className="p-4 rounded-2xl bg-[#1e153d]/70 border border-white/10 space-y-1.5 text-xs text-[#EBE9DD]/70">
+              <div className="p-4 rounded-2xl bg-[#1e153d]/70 border border-white/10 space-y-1.5 text-xs text-[#EBE9DD]/70 break-words">
                 <strong className="text-[#F9C54D] block uppercase tracking-wider font-bold">
                   Rumus Perhitungan Transparan:
                 </strong>
@@ -763,7 +766,7 @@ export default function SimulatorClient() {
       <section className="text-center pt-2">
         <Link
           href="/kelas"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline"
+          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-[#F9C54D] hover:underline"
         >
           Pelajari modul keuangan dasar selengkapnya di Kelas Mikro →
         </Link>
